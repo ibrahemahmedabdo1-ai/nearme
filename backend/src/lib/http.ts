@@ -10,7 +10,7 @@ export class HttpError extends Error {
   status: number; code: string;
   constructor(status: number, code: string) { super(code); this.status = status; this.code = code; }
 }
-export const json = (data: unknown, status = 200) => NextResponse.json(data, { status, headers: { "Cache-Control": "no-store" } });
+export const json = (data: unknown, status = 200) => NextResponse.json(data, { status, headers: { "Cache-Control": "no-store", "Content-Type": "application/json; charset=utf-8" } });
 export const clientIp = (r: NextRequest) => r.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
 
 const limiters = new Map<string, RateLimiter>();

@@ -21,7 +21,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     super.initState();
     () async {
       try {
-        final me = await widget.api.get('/api/me'), ints = await widget.api.get('/api/interests');
+        final me = await widget.api.get('/api/me'), ints = await widget.api.get('/api/interests?lang=${widget.language}');
         final u = me['user'] as Map<String, dynamic>;
         if (!mounted) return;
         setState(() { _name.text = '${u['display_name']}'; _bio.text = '${u['bio'] ?? ''}'; _sel.addAll((me['interests'] as List<dynamic>).cast<String>()); _all = (ints['interests'] as List<dynamic>).cast<Map<String, dynamic>>(); });
@@ -49,7 +49,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
           TextField(controller: _name, maxLength: 40, decoration: const InputDecoration(labelText: 'الاسم')),
           TextField(controller: _bio, maxLength: 500, maxLines: 4, decoration: const InputDecoration(labelText: 'نبذة عنك')),
           const SizedBox(height: 8), const Text('الاهتمامات (حتى 10)'),
-          Wrap(spacing: 8, children: [for (final i in _all) FilterChip(label: Text('${i['name_ar']}'), selected: _sel.contains(i['slug']), onSelected: (v) => setState(() { if (v && _sel.length < 10) { _sel.add(i['slug'] as String); } else if (!v) { _sel.remove(i['slug']); } }))]),
+          Wrap(spacing: 8, children: [for (final i in _all) FilterChip(label: Text('${widget.language == 'en' ? (i['name_en'] ?? i['name_ar']) : (i['name_ar'] ?? i['name_en'])}'), selected: _sel.contains(i['slug']), onSelected: (v) => setState(() { if (v && _sel.length < 10) { _sel.add(i['slug'] as String); } else if (!v) { _sel.remove(i['slug']); } }))]),
           const SizedBox(height: 16),
           GlassCard(child: Column(children: [
             const ListTile(title: Text('إخفاء ملفي مؤقتًا من الاستكشاف')),

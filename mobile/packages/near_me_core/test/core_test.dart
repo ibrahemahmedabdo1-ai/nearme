@@ -1,8 +1,13 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:near_me_core/near_me_core.dart';
 
 void main() {
+  test('API JSON decoding preserves Arabic UTF-8 bytes', () {
+    final bytes = utf8.encode('{\"label\":\"مرحبا بالعالم\"}');
+    expect(ApiClient.decodeJsonBytes(bytes)['label'], 'مرحبا بالعالم');
+  });
   test('30 unique themes', () {
     expect(kThemes.length, 30);
     expect(kThemes.map((t) => t.id).toSet().length, 30);

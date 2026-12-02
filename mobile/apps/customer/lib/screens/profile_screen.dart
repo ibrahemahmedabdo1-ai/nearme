@@ -17,7 +17,7 @@ class ProfileScreen extends StatelessWidget {
       const Text('ملفي', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
       const SizedBox(height: 12),
       GlassCard(child: Column(children: [
-        ListTile(leading: const Icon(Icons.edit_outlined), title: const Text('تعديل الملف والاهتمامات'), onTap: () => _go(context, ProfileEditScreen(api: state.api))),
+        ListTile(leading: const Icon(Icons.edit_outlined), title: const Text('تعديل الملف والاهتمامات'), onTap: () => _go(context, ProfileEditScreen(api: state.api, language: state.language))),
         ListTile(leading: const Icon(Icons.favorite_border), title: const Text('أعجبوا بك'), onTap: () => _go(context, IncomingLikesScreen(api: state.api))),
         ListTile(leading: const Icon(Icons.notifications_none), title: const Text('الإشعارات'), onTap: () => _go(context, NotificationsScreen(api: state.api))),
         ListTile(leading: const Icon(Icons.emoji_events_outlined), title: const Text('الإنجازات والمخزون'), onTap: () => _go(context, RewardsScreen(api: state.api, builder: state.builder, onWatchRewardedAd: AdService.instance.showRewarded))),
