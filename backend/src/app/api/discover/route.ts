@@ -13,7 +13,7 @@ export const GET = handle(async (r: NextRequest) => {
   if (!me) return json({ error: "profile_not_found" }, 404);
   const w = ((await q<{ value: Weights }>("SELECT value FROM app_config WHERE key='matching.weights'"))[0]?.value ?? DEFAULT_WEIGHTS) as Weights;
   const rows = await q<any>(
-    `SELECT u.id,u.member_code,u.display_name,u.bio,u.gender,u.avatar_key,u.lat_cell,u.lon_cell,u.last_seen_at,
+    `SELECT u.id,u.member_code,u.display_name,u.bio,u.gender,u.demo_avatar_url,u.is_demo,u.lat_cell,u.lon_cell,u.last_seen_at,
             (u.boost_until IS NOT NULL AND u.boost_until>now()) AS boosted,u.equipped,
             date_part('year',age(u.birthdate))::int AS age,
             EXISTS(SELECT 1 FROM verifications v WHERE v.user_id=u.id AND v.status='approved') AS verified,
@@ -30,7 +30,7 @@ export const GET = handle(async (r: NextRequest) => {
   }).filter((x: any) => (radius === null || (x.km !== null && x.km <= radius)) && (!me.verified_only || x.u.verified))
     .map(({ u, km }: any) => {
       const cm = compatibility({ interests: me.interests, radiusKm: radius, minAge: me.min_age, maxAge: me.max_age }, { interests: u.interests, distanceKm: km, age: u.age, lastActiveMs: u.last_seen_at ? +new Date(u.last_seen_at) : 0, verified: u.verified }, w);
-      return { id: u.id, member_code: u.member_code, name: u.display_name, bio: u.bio, gender: u.gender, age: u.age, verified: u.verified, boosted: u.boosted, equipped: u.equipped, interests: u.interest_names, distance_km: km === null ? null : approxDistance(km), compatibility: cm.score, reasons: cm.reasons };
+      return { id: u.id, member_code: u.member_code, name: u.display_name, bio: u.bio, gender: u.gender, age: u.age, verified: u.verified, is_demo: !!u.is_demo, avatar_url: u.is_demo ? u.demo_avatar_url : null, boosted: u.boosted, equipped: u.equipped, interests: u.interest_names, distance_km: km === null ? null : approxDistance(km), compatibility: cm.score, reasons: cm.reasons };
     }).sort((a: any, b: any) => Number(b.boosted) - Number(a.boosted) || b.compatibility - a.compatibility).slice(0, 50);
   return json({ radius_km: radius, results: out });
 });
