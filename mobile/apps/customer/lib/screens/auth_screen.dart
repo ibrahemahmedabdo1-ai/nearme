@@ -41,7 +41,7 @@ class _AuthScreenState extends State<AuthScreen> {
   Future<void> _loadInterests() async {
     setState(() => _loadingInterests = true);
     try {
-      final data = await widget.state.api.get('/api/interests');
+      final data = await widget.state.api.get('/api/interests?lang=${widget.state.language}');
       final rows = (data['interests'] as List<dynamic>).cast<Map<String, dynamic>>();
       if (mounted) setState(() { _allInterests = rows; _error = null; });
     } catch (_) {
@@ -158,7 +158,7 @@ class _AuthScreenState extends State<AuthScreen> {
             Wrap(spacing: 8, runSpacing: 4, children: [
               for (final i in _allInterests)
                 FilterChip(
-                  label: Text('${i['name_ar'] ?? i['name_en']}'),
+                  label: Text('${widget.state.language == 'en' ? (i['name_en'] ?? i['name_ar']) : (i['name_ar'] ?? i['name_en'])}'),
                   selected: _selectedInterests.contains(i['slug']),
                   onSelected: (v) => setState(() {
                     final slug = i['slug'] as String;
