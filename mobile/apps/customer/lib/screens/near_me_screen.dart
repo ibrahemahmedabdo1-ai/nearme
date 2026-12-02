@@ -103,14 +103,27 @@ class _Card extends StatelessWidget {
       padding: const EdgeInsetsDirectional.all(16),
       child: Column(children: [
         Expanded(
-          child: Container(
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(28), gradient: LinearGradient(colors: [cs.primary, cs.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight)),
-            alignment: AlignmentDirectional.bottomStart,
-            padding: const EdgeInsetsDirectional.all(18),
-            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('${data['name']}، ${data['age']}', style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: Colors.white)),
-              if (data['boosted'] == true) const Text('🚀 معزَّز', style: TextStyle(color: Colors.white70, fontSize: 12)),
-              Text([if (km != null) '≈ $km كم', '${data['compatibility']}% توافق', if (data['verified'] == true) 'موثّق'].join(' · '), style: const TextStyle(color: Colors.white70)),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(28),
+            child: Stack(fit: StackFit.expand, children: [
+              if (data['avatar_url'] is String && (data['avatar_url'] as String).startsWith('https://'))
+                Image.network(data['avatar_url'] as String, fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: [cs.primary, cs.secondary])))),
+              if (data['avatar_url'] == null)
+                DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: [cs.primary, cs.secondary], begin: Alignment.topLeft, end: Alignment.bottomRight))),
+              const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Color(0xCC07111F)]))),
+              Padding(
+                padding: const EdgeInsetsDirectional.all(18),
+                child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  if (data['is_demo'] == true)
+                    Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7), decoration: BoxDecoration(color: Colors.black.withValues(alpha: .62), borderRadius: BorderRadius.circular(30), border: Border.all(color: Colors.white54)),
+                      child: const Text('DEMO · حساب تجريبي', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 11))),
+                  const Spacer(),
+                  Text('${data['name']}، ${data['age']}', style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: Colors.white)),
+                  if (data['boosted'] == true) const Text('🚀 معزَّز', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                  Text([if (km != null) '≈ $km كم', '${data['compatibility']}% توافق', if (data['verified'] == true) 'موثّق'].join(' · '), style: const TextStyle(color: Colors.white70)),
+                ]),
+              ),
             ]),
           ),
         ),
