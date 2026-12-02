@@ -9,7 +9,7 @@ INSERT INTO interests(slug,name_en,name_ar) VALUES
 ('technology','Technology','التكنولوجيا'),('fitness','Fitness','اللياقة'),('art','Art','الفنون')
 ON CONFLICT (slug) DO NOTHING;
 
-INSERT INTO users(id,email,email_verified_at,role,status,is_demo,display_name,birthdate,gender,bio,country_code,lat_cell,lon_cell,avatar_key,last_seen_at)
+INSERT INTO users(id,email,email_verified_at,role,status,is_demo,display_name,birthdate,gender,bio,country_code,lat_cell,lon_cell,demo_avatar_url,last_seen_at)
 VALUES
 ('d0000000-0000-4000-8000-000000000001','demo.sara@demo.nearme.invalid',now(),'customer','active',true,'Sara', '1998-04-12','female','Love coffee, photography and discovering new places.','EG',30.0444,31.2357,'https://i.pravatar.cc/600?img=47',now()-interval '4 minutes'),
 ('d0000000-0000-4000-8000-000000000002','demo.omar@demo.nearme.invalid',now(),'customer','active',true,'Omar', '1996-09-21','male','Tech enthusiast, football fan and weekend traveler.','EG',30.0500,31.2400,'https://i.pravatar.cc/600?img=12',now()-interval '8 minutes'),
@@ -24,7 +24,7 @@ VALUES
 ('d0000000-0000-4000-8000-000000000011','demo.malak@demo.nearme.invalid',now(),'customer','active',true,'Malak', '2000-08-26','female','Art, music and weekend road trips.','EG',30.0850,31.2000,'https://i.pravatar.cc/600?img=46',now()-interval '50 minutes'),
 ('d0000000-0000-4000-8000-000000000012','demo.ali@demo.nearme.invalid',now(),'customer','active',true,'Ali', '1999-10-11','male','Coffee, football and meaningful conversations.','EG',30.0900,31.2050,'https://i.pravatar.cc/600?img=17',now()-interval '55 minutes')
 ON CONFLICT (id) DO UPDATE SET is_demo=true, display_name=EXCLUDED.display_name, bio=EXCLUDED.bio,
-  avatar_key=EXCLUDED.avatar_key, status='active';
+  demo_avatar_url=EXCLUDED.demo_avatar_url, status='active';
 
 INSERT INTO preferences(user_id,min_age,max_age,language,push_enabled)
 SELECT id,18,99,CASE WHEN id IN ('d0000000-0000-4000-8000-000000000001','d0000000-0000-4000-8000-000000000003','d0000000-0000-4000-8000-000000000005','d0000000-0000-4000-8000-000000000007','d0000000-0000-4000-8000-000000000009','d0000000-0000-4000-8000-000000000011') THEN 'ar' ELSE 'en' END,true
